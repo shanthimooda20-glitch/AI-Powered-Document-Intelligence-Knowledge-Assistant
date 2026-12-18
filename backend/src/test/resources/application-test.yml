@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:documind_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    enabled: false
+
+documind:
+  jwt:
+    secret: test-only-256-bit-secret-key-for-documind-unit-and-integration-tests-123456
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+  gemini:
+    api-key: test-api-key
+  storage:
+    base-path: ./target/test-storage
+  processing:
+    async: false

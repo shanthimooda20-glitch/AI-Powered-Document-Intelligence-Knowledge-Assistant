@@ -1,0 +1,71 @@
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+
+spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
+  application:
+    name: documind-ai
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: ${MAX_FILE_SIZE_MB:25}MB
+      max-request-size: 100MB
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+documind:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-me-to-a-very-long-256-bit-random-secret-key-documind}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  gemini:
+    api-key: ${GOOGLE_API_KEY:}
+    chat-model: ${GEMINI_CHAT_MODEL:gemini-3.5-flash-lite}
+    embedding-model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+    embedding-dimensions: ${GEMINI_EMBEDDING_DIMENSIONS:768}
+  storage:
+    base-path: ${DOCUMENT_STORAGE_PATH:./storage/documents}
+    max-file-size-bytes: ${MAX_FILE_SIZE_BYTES:26214400}
+    default-user-quota-bytes: ${USER_STORAGE_QUOTA_BYTES:262144000}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  rate-limit:
+    ai-requests-per-minute: ${AI_RATE_LIMIT_PER_MINUTE:30}
+  frontend:
+    base-url: ${APP_FRONTEND_URL:http://localhost:5173}
+  processing:
+    async: ${DOCUMENT_PROCESSING_ASYNC:true}
+  ai:
+    provider: ${AI_PROVIDER:gemini}
+    request-timeout-seconds: ${AI_REQUEST_TIMEOUT_SECONDS:45}
+    groq:
+      apiKey: ${GROQ_API_KEY:}
+      chatModel: ${GROQ_CHAT_MODEL:openai/gpt-oss-20b}
+      transcriptionModel: ${GROQ_TRANSCRIPTION_MODEL:whisper-large-v3-turbo}
+      baseUrl: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}

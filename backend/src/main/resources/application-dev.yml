@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/documind}
+    username: ${SPRING_DATASOURCE_USERNAME:documind}
+    password: ${SPRING_DATASOURCE_PASSWORD:documind_dev_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+
+logging:
+  level:
+    com.documind: DEBUG
+    org.springframework.security: INFO

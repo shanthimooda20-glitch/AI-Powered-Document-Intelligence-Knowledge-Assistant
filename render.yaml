@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: documind-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEMINI_CHAT_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: GEMINI_EMBEDDING_DIMENSIONS
+        value: 768
+      - key: APP_CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: DOCUMENT_STORAGE_PATH
+        value: /app/storage/documents
+      - key: MAX_FILE_SIZE_BYTES
+        value: 26214400
+      - key: USER_STORAGE_QUOTA_BYTES
+        value: 262144000
