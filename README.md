@@ -4,6 +4,13 @@ DocuMind AI is a full-stack, multi-tenant document intelligence and Retrieval-Au
 
 Users can upload PDF, DOCX, and TXT documents, extract and index their contents with vector embeddings, ask natural-language questions grounded strictly in uploaded files with exact page citations, generate 7 types of AI summaries, compare documents side-by-side, and run semantic search across their private library.
 
+## Live Demo
+
+- **Web App (Frontend):** https://frontend-production-0e385720.up.railway.app
+- **Live Voice Assistant:** https://frontend-production-0e385720.up.railway.app/voice
+- **Backend API & Swagger Docs:** https://backend-production-a32f053e.up.railway.app/swagger-ui.html
+- **Backend Health Check:** https://backend-production-a32f053e.up.railway.app/actuator/health
+
 ---
 
 ## Features
